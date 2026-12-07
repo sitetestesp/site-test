@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doceria Bolo Damares | Bolos Artesanais</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --rosa-claro: #fff5f8;
+            --rosa-pastel: #ffd6e7;
+            --rosa-medio: #ff85b3;
+            --rosa-vibrante: #e83e8c;
+            --rosa-escuro: #c2256d;
+            --texto-escuro: #3f2e36;
+            --texto-suave: #755e68;
+            --branco: #ffffff;
+            --borda-suave: #f7d6e4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: var(--rosa-vibrante) var(--rosa-claro);
+        }
+
+        body {
+            background-color: var(--rosa-claro);
+            color: var(--texto-escuro);
+        }
+
+        /* Barra de rolagem personalizada (Chrome, Edge, Safari e Opera) */
+        ::-webkit-scrollbar {
+            width: 11px;
+            height: 11px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--rosa-claro);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--rosa-medio), var(--rosa-vibrante));
+            border-radius: 999px;
+            border: 2px solid var(--rosa-claro);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--rosa-vibrante), var(--rosa-escuro));
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 14px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(232, 62, 140, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+
+        /* Efeito no Logo (duração de 5 segundos no estilo do site) */
+        .logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.15rem;
+            font-weight: 700;
+            text-decoration: none;
+            background: linear-gradient(
+                110deg,
+                #c2256d 0%,
+                #e83e8c 25%,
+                #ff85b3 50%,
+                #e83e8c 75%,
+                #c2256d 100%
+            );
+            background-size: 260% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: animacaoLogo5s 5s ease-in-out infinite;
+            transition: transform 0.3s ease, filter 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo span,
+        .logo .icone-logo {
+            font-family: inherit;
+        }
+
+        .logo:hover {
+            transform: scale(1.05) rotate(-1.2deg);
+            filter: drop-shadow(0 4px 12px rgba(232, 62, 140, 0.3));
+        }
+
+        @keyframes animacaoLogo5s {
+            0% {
+                background-position: 0% center;
+                transform: translateY(0px) scale(1);
+                filter: drop-shadow(0 2px 6px rgba(232, 62, 140, 0.12));
+            }
+            50% {
+                background-position: 100% center;
+                transform: translateY(-2px) scale(1.02);
+                filter: drop-shadow(0 4px 12px rgba(232, 62, 140, 0.25));
+            }
+            100% {
+                background-position: 200% center;
+                transform: translateY(0px) scale(1);
+                filter: drop-shadow(0 2px 6px rgba(232, 62, 140, 0.12));
+            }
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        /* Efeito nas letras do menu */
+        nav a {
+            position: relative;
+            text-decoration: none;
+            color: var(--texto-escuro);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.25s ease, transform 0.25s ease;
+        }
+
+        nav a:not(.nav-cta)::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--rosa-vibrante), var(--rosa-medio));
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        nav a:not(.nav-cta):hover {
+            color: var(--rosa-vibrante);
+            transform: translateY(-1px);
+        }
+
+        nav a:not(.nav-cta):hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background-color: var(--rosa-pastel);
+            color: var(--rosa-escuro) !important;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600 !important;
+            transition: all 0.25s ease;
+        }
+
+        .nav-cta:hover {
+            background-color: var(--rosa-vibrante);
+            color: var(--branco) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(232, 62, 140, 0.25);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--rosa-vibrante);
+            cursor: pointer;
+        }
+
+        /* Banner Principal */
+        .hero {
+            background:
+                radial-gradient(circle at top right, rgba(255, 133, 179, 0.28), transparent 45%),
+                linear-gradient(135deg, var(--rosa-pastel) 0%, #ffe9f2 100%);
+            padding: 80px 5% 90px;
+            text-align: center;
+            border-bottom-left-radius: 48px;
+            border-bottom-right-radius: 48px;
+        }
+
+        .badge-topo {
+            display: inline-block;
+            background-color: var(--branco);
+            color: var(--rosa-escuro);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 10px rgba(232, 62, 140, 0.1);
+            animation: entrarSuave 0.7s ease both;
+        }
+
+        /* Letras do título surgindo em sequência */
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: var(--rosa-vibrante);
+            line-height: 1.15;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 16px rgba(232, 62, 140, 0.14);
+            max-width: 820px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .letra-animada {
+            display: inline-block;
+            font-family: 'Dancing Script', cursive;
+            opacity: 0;
+            transform: translateY(16px) scale(0.92);
+            animation: revelarLetra 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .letra-animada:hover {
+            color: var(--rosa-escuro);
+            transform: translateY(-4px) scale(1.08);
+        }
+
+        .espaco-palavra {
+            display: inline-block;
+            width: 0.35em;
+        }
+
+        @keyframes revelarLetra {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            color: var(--texto-suave);
+            max-width: 620px;
+            margin: 0 auto 30px;
+            line-height: 1.65;
+            animation: entrarSuave 1s ease both;
+        }
+
+        @keyframes entrarSuave {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-acoes {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            animation: entrarSuave 1.15s ease both;
+        }
+
+        .btn-principal {
+            background-color: var(--rosa-vibrante);
+            color: var(--branco);
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(232, 62, 140, 0.3);
+            transition: transform 0.25s, background-color 0.25s;
+        }
+
+        .btn-principal:hover {
+            background-color: var(--rosa-escuro);
+            transform: translateY(-2px);
+        }
+
+        .btn-secundario {
+            background-color: var(--branco);
+            color: var(--rosa-escuro);
+            padding: 14px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--rosa-medio);
+            transition: all 0.25s;
+        }
+
+        .btn-secundario:hover {
+            background-color: var(--rosa-pastel);
+        }
+
+        /* Seção Cardápio */
+        .container {
+            max-width: 1120px;
+            margin: 65px auto;
+            padding: 0 20px;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.9rem;
+            color: var(--rosa-vibrante);
+            margin-bottom: 10px;
+            transition: transform 0.25s ease;
+        }
+
+        .titulo-secao:hover {
+            transform: scale(1.02);
+        }
+
+        .subtitulo-secao {
+            text-align: center;
+            color: var(--texto-suave);
+            max-width: 560px;
+            margin: 0 auto 42px;
+            font-size: 0.95rem;
+        }
+
+        .grid-bolos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 28px;
+        }
+
+        .card-bolo {
+            background: var(--branco);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(232, 62, 140, 0.07);
+            border: 1px solid var(--borda-suave);
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .card-bolo:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 30px rgba(232, 62, 140, 0.14);
+        }
+
+        .selo-destaque {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background-color: var(--rosa-vibrante);
+            color: var(--branco);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-bolo img {
+            width: 100%;
+            height: 215px;
+            object-fit: cover;
+        }
+
+        .card-conteudo {
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-bolo h3 {
+            color: var(--rosa-escuro);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .card-bolo p {
+            font-size: 0.9rem;
+            color: var(--texto-suave);
+            line-height: 1.5;
+            margin-bottom: 16px;
+            flex: 1;
+        }
+
+        .preco {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--texto-escuro);
+            margin-bottom: 14px;
+        }
+
+        .btn-selecionar {
+            background-color: var(--rosa-pastel);
+            color: var(--rosa-escuro);
+            border: none;
+            padding: 11px 22px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .btn-selecionar:hover {
+            background-color: var(--rosa-vibrante);
+            color: var(--branco);
+        }
+
+        /* Formulário + Resumo */
+        .secao-pedido-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.9fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .box-card {
+            background-color: var(--branco);
+            padding: 34px;
+            border-radius: 28px;
+            box-shadow: 0 12px 30px rgba(232, 62, 140, 0.08);
+            border: 1px solid var(--borda-suave);
+        }
+
+        .form-linha {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-grupo {
+            margin-bottom: 18px;
+        }
+
+        .form-grupo label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 500;
+            font-size: 0.92rem;
+        }
+
+        .form-grupo input,
+        .form-grupo select,
+        .form-grupo textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--rosa-pastel);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--texto-escuro);
+            background-color: #fffafd;
+            outline: none;
+            transition: border-color 0.25s;
+        }
+
+        .form-grupo input:focus,
+        .form-grupo select:focus,
+        .form-grupo textarea:focus {
+            border-color: var(--rosa-vibrante);
+            background-color: var(--branco);
+        }
+
+        .aviso-prazo {
+            font-size: 0.83rem;
+            color: var(--rosa-escuro);
+            margin-top: 6px;
+            min-height: 18px;
+        }
+
+        .resumo-titulo {
+            font-size: 1.25rem;
+            color: var(--rosa-escuro);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resumo-lista {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .resumo-lista li {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--borda-suave);
+            font-size: 0.92rem;
+            gap: 10px;
+        }
+
+        .resumo-lista li span:first-child {
+            color: var(--texto-suave);
+        }
+
+        .resumo-lista li span:last-child {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .estimativa-box {
+            background-color: var(--rosa-claro);
+            border: 1px solid var(--rosa-pastel);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .estimativa-label {
+            font-size: 0.82rem;
+            color: var(--texto-suave);
+        }
+
+        .estimativa-valor {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--rosa-vibrante);
+            margin-top: 2px;
+        }
+
+        .estimativa-obs {
+            font-size: 0.78rem;
+            color: var(--texto-suave);
+            margin-top: 6px;
+        }
+
+        .botoes-envio {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-whatsapp {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            background-color: #25D366;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+            transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-whatsapp::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+            transition: left 0.55s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(37, 211, 102, 0.42);
+        }
+
+        .btn-whatsapp:hover::after {
+            left: 140%;
+        }
+
+        .btn-whatsapp:hover i {
+            transform: scale(1.15) rotate(-8deg);
+            transition: transform 0.25s ease;
+        }
+
+        .btn-copiar {
+            width: 100%;
+            background-color: var(--rosa-pastel);
+            color: var(--rosa-escuro);
+            border: none;
+            padding: 12px;
+            border-radius: 14px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.25s;
+        }
+
+        .btn-copiar:hover {
+            background-color: #ffc2dc;
+        }
+
+        /* Botão flutuante + balão "Fale conosco!" */
+        .whatsapp-wrapper {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 150;
+        }
+
+        .whatsapp-balao {
+            background-color: var(--branco);
+            color: var(--texto-escuro);
+            padding: 9px 14px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(232, 62, 140, 0.18);
+            border: 1px solid var(--borda-suave);
+            animation: balaoFlutuar 2.8s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes balaoFlutuar {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        .whatsapp-float {
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+            text-decoration: none;
+            animation: pulsarWhatsApp 2.2s infinite;
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #1ebe57;
+            transform: scale(1.1) rotate(-6deg);
+            animation-play-state: paused;
+        }
+
+        @keyframes pulsarWhatsApp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+            }
+            70% {
+                box-shadow: 0 0 0 16px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            background-color: var(--rosa-pastel);
+            color: var(--texto-escuro);
+            margin-top: 70px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 860px) {
+            .secao-pedido-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .logo {
+                font-size: 1.7rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .whatsapp-balao {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--branco);
+                flex-direction: column;
+                padding: 20px;
+                gap: 16px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            }
+
+            nav.aberto {
+                display: flex;
+            }
+
+            .form-linha {
+                grid-template-columns: 1fr;
+            }
+
+            .box-card {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">
+            <span>Doceria Bolo Damares</span>
+            <span class="icone-logo">🧁</span>
+        </a>
+
+        <button class="menu-toggle" onclick="alternarMenu()" aria-label="Abrir menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav id="menuNav">
+            <a href="#cardapio" onclick="fecharMenu()">Cardápio</a>
+            <a href="#encomenda" onclick="fecharMenu()">Detalhes</a>
+            <a href="#encomenda" class="nav-cta" onclick="fecharMenu()">Pedir no WhatsApp</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <span class="badge-topo">✨ Encomendas sob medida para festas e celebrações</span>
+        <h1 id="tituloAnimado" aria-label="Bolos feitos com amor e doçura">Bolos feitos com amor e doçura</h1>
+        <p>Massas macias, recheios cremosos e acabamento delicado para deixar o seu momento ainda mais especial. Escolha seu sabor e envie o pedido direto no WhatsApp.</p>
+        <div class="hero-acoes">
+            <a href="#cardapio" class="btn-principal">Ver Cardápio</a>
+            <a href="#encomenda" class="btn-secundario">Montar Encomenda</a>
+        </div>
+    </section>
+
+    <section id="cardapio" class="container">
+        <h2 class="titulo-secao">Nossos Sabores Especiais</h2>
+        <p class="subtitulo-secao">Clique em "Escolher este bolo" para preencher seu pedido automaticamente com o sabor selecionado.</p>
+
+        <div class="grid-bolos">
+            <div class="card-bolo">
+                <span class="selo-destaque">Mais pedido</span>
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Bolo Choco Morango">
+                <div class="card-conteudo">
+                    <h3>Choco Morango</h3>
+                    <p>Massa fofinha de cacau 50%, brigadeiro cremoso e morangos frescos selecionados.</p>
+                    <span class="preco">R$ 85,00 / kg</span>
+                    <button class="btn-selecionar" onclick="selecionarBolo('Choco Morango')">Escolher este bolo</button>
+                </div>
+            </div>
+
+            <div class="card-bolo">
+                <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=600&q=80" alt="Bolo Red Velvet Encanto">
+                <div class="card-conteudo">
+                    <h3>Red Velvet Encanto</h3>
+                    <p>Massa aveludada com toque de cacau, recheio de cream cheese e geleia de frutas vermelhas.</p>
+                    <span class="preco">R$ 95,00 / kg</span>
+                    <button class="btn-selecionar" onclick="selecionarBolo('Red Velvet Encanto')">Escolher este bolo</button>
+                </div>
+            </div>
+
+            <div class="card-bolo">
+                <span class="selo-destaque">Favorito</span>
+                <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=600&q=80" alt="Bolo Ninho com Nutella">
+                <div class="card-conteudo">
+                    <h3>Ninho com Nutella</h3>
+                    <p>Massa branca amanteigada, creme suave de Leite Ninho e camadas generosas de Nutella original.</p>
+                    <span class="preco">R$ 90,00 / kg</span>
+                    <button class="btn-selecionar" onclick="selecionarBolo('Ninho com Nutella')">Escolher este bolo</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="encomenda" class="container">
+        <h2 class="titulo-secao">Monte seu Pedido</h2>
+        <p class="subtitulo-secao">Preencha os detalhes abaixo. A mensagem será gerada prontinha para o WhatsApp.</p>
+
+        <div class="secao-pedido-grid">
+            <form id="formPedido" class="box-card" onsubmit="enviarWhatsApp(event)">
+                <div class="form-linha">
+                    <div class="form-grupo">
+                        <label for="nome">Seu Nome *</label>
+                        <input type="text" id="nome" placeholder="Ex: Camila Souza" required>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="data">Data da Festa / Retirada *</label>
+                        <input type="date" id="data" required>
+                        <div id="avisoPrazo" class="aviso-prazo"></div>
+                    </div>
+                </div>
+
+                <div class="form-linha">
+                    <div class="form-grupo">
+                        <label for="sabor">Sabor do Bolo *</label>
+                        <select id="sabor" required>
+                            <option value="">Selecione um sabor...</option>
+                            <option value="Choco Morango">Choco Morango (R$ 85/kg)</option>
+                            <option value="Red Velvet Encanto">Red Velvet Encanto (R$ 95/kg)</option>
+                            <option value="Ninho com Nutella">Ninho com Nutella (R$ 90/kg)</option>
+                            <option value="Personalizado">Outro sabor (sob consulta)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="tamanho">Peso Aproximado *</label>
+                        <select id="tamanho" required>
+                            <option value="1.5" data-label="1,5 kg (~15 fatias)">1,5 kg (Serve ~15 fatias)</option>
+                            <option value="2" data-label="2 kg (~20 fatias)" selected>2 kg (Serve ~20 fatias)</option>
+                            <option value="3" data-label="3 kg (~30 fatias)">3 kg (Serve ~30 fatias)</option>
+                            <option value="custom" data-label="Tamanho personalizado">Outro tamanho (a combinar)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-linha">
+                    <div class="form-grupo">
+                        <label for="cobertura">Acabamento / Cobertura</label>
+                        <select id="cobertura">
+                            <option value="Chantininho cremoso">Chantininho cremoso</option>
+                            <option value="Buttercream delicado">Buttercream delicado</option>
+                            <option value="Ganache / Chocolate">Ganache / Chocolate</option>
+                        </select>
+                    </div>
+
+                    <div class="form-grupo">
+                        <label for="entrega">Recebimento</label>
+                        <select id="entrega">
+                            <option value="Retirada na doceria">Retirada na doceria</option>
+                            <option value="Entrega (consultar taxa)">Entrega (consultar taxa)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grupo">
+                    <label for="observacoes">Decoração, tema ou mensagem no bolo</label>
+                    <textarea id="observacoes" rows="3" placeholder="Ex: Tons de rosa e pérolas, topo de bolo 'Parabéns Lara', sem castanhas..."></textarea>
+                </div>
+
+                <div class="botoes-envio">
+                    <button type="submit" class="btn-whatsapp">
+                        <i class="fab fa-whatsapp" style="font-size: 1.3rem;"></i>
+                        Enviar Pedido no WhatsApp
+                    </button>
+
+                    <button type="button" class="btn-copiar" onclick="copiarMensagem()">
+                        <i class="far fa-copy"></i>
+                        <span id="textoCopiar">Copiar mensagem do pedido</span>
+                    </button>
+                </div>
+            </form>
+
+            <aside class="box-card">
+                <h3 class="resumo-titulo">
+                    <i class="fas fa-receipt" style="color: var(--rosa-vibrante);"></i>
+                    Resumo do Pedido
+                </h3>
+
+                <ul class="resumo-lista">
+                    <li><span>Cliente:</span><span id="resNome">Não informado</span></li>
+                    <li><span>Sabor:</span><span id="resSabor">Não selecionado</span></li>
+                    <li><span>Tamanho:</span><span id="resTamanho">2 kg (~20 fatias)</span></li>
+                    <li><span>Cobertura:</span><span id="resCobertura">Chantininho cremoso</span></li>
+                    <li><span>Data:</span><span id="resData">A definir</span></li>
+                    <li><span>Recebimento:</span><span id="resEntrega">Retirada na doceria</span></li>
+                </ul>
+
+                <div class="estimativa-box">
+                    <div class="estimativa-label">Estimativa inicial do bolo</div>
+                    <div class="estimativa-valor" id="resEstimativa">Selecione um sabor</div>
+                    <div class="estimativa-obs">*Valor sujeito a confirmação de decoração especial e taxa de entrega.</div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <div class="whatsapp-wrapper">
+        <span class="whatsapp-balao">Fale conosco! 🍰</span>
+        <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20a%20Doceria%20Bolo%20Damares%20sobre%20encomenda." class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="Chamar no WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <footer>
+        <p>🍰 <strong>Doceria Bolo Damares</strong> • Feito com carinho para adoçar seus momentos.</p>
+    </footer>
+
+    <script>
+        // Substitua pelo número da doceria com DDI + DDD (somente números)
+        const SEU_NUMERO_WHATSAPP = "5511999999999";
+
+        const precosPorKg = {
+            "Choco Morango": 85,
+            "Red Velvet Encanto": 95,
+            "Ninho com Nutella": 90
+        };
+
+        const campos = ["nome", "sabor", "tamanho", "cobertura", "data", "entrega", "observacoes"];
+
+        // Anima cada letra do título principal em sequência
+        function animarTituloPorLetra() {
+            const h1 = document.getElementById("tituloAnimado");
+            if (!h1) return;
+
+            const textoOriginal = h1.textContent.trim();
+            h1.textContent = "";
+
+            let indiceLetra = 0;
+            for (const char of textoOriginal) {
+                if (char === " ") {
+                    const espaco = document.createElement("span");
+                    espaco.className = "espaco-palavra";
+                    h1.appendChild(espaco);
+                } else {
+                    const span = document.createElement("span");
+                    span.className = "letra-animada";
+                    span.textContent = char;
+                    span.style.animationDelay = `${indiceLetra * 0.035}s`;
+                    h1.appendChild(span);
+                    indiceLetra++;
+                }
+            }
+        }
+
+        // Define data mínima como hoje
+        const inputData = document.getElementById("data");
+        const hoje = new Date();
+        const yyyy = hoje.getFullYear();
+        const mm = String(hoje.getMonth() + 1).padStart(2, "0");
+        const dd = String(hoje.getDate()).padStart(2, "0");
+        inputData.min = `${yyyy}-${mm}-${dd}`;
+
+        function alternarMenu() {
+            document.getElementById("menuNav").classList.toggle("aberto");
+        }
+
+        function fecharMenu() {
+            document.getElementById("menuNav").classList.remove("aberto");
+        }
+
+        function selecionarBolo(saborEscolhido) {
+            document.getElementById("sabor").value = saborEscolhido;
+            atualizarResumo();
+            document.getElementById("encomenda").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function formatarDataBR(valorData) {
+            if (!valorData) return "A definir";
+            const [ano, mes, dia] = valorData.split("-");
+            return `${dia}/${mes}/${ano}`;
+        }
+
+        function verificarPrazo(valorData) {
+            const aviso = document.getElementById("avisoPrazo");
+            if (!valorData) {
+                aviso.textContent = "";
+                return;
+            }
+
+            const escolhida = new Date(`${valorData}T12:00:00`);
+            const agoraMeioDia = new Date(`${yyyy}-${mm}-${dd}T12:00:00`);
+            const diffDias = Math.round((escolhida - agoraMeioDia) / (1000 * 60 * 60 * 24));
+
+            if (diffDias < 2) {
+                aviso.textContent = "⚠️ Para datas curtas, consulte disponibilidade direta no WhatsApp.";
+            } else {
+                aviso.textContent = "";
+            }
+        }
+
+        function atualizarResumo() {
+            const nome = document.getElementById("nome").value.trim();
+            const sabor = document.getElementById("sabor").value;
+            const selectTamanho = document.getElementById("tamanho");
+            const tamanhoValor = selectTamanho.value;
+            const tamanhoLabel = selectTamanho.options[selectTamanho.selectedIndex].dataset.label;
+            const cobertura = document.getElementById("cobertura").value;
+            const dataVal = document.getElementById("data").value;
+            const entrega = document.getElementById("entrega").value;
+
+            document.getElementById("resNome").textContent = nome || "Não informado";
+            document.getElementById("resSabor").textContent = sabor || "Não selecionado";
+            document.getElementById("resTamanho").textContent = tamanhoLabel;
+            document.getElementById("resCobertura").textContent = cobertura;
+            document.getElementById("resData").textContent = formatarDataBR(dataVal);
+            document.getElementById("resEntrega").textContent = entrega;
+
+            verificarPrazo(dataVal);
+
+            const estimativaEl = document.getElementById("resEstimativa");
+            if (sabor && precosPorKg[sabor] && tamanhoValor !== "custom") {
+                const total = precosPorKg[sabor] * parseFloat(tamanhoValor);
+                estimativaEl.textContent = total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+            } else if (sabor) {
+                estimativaEl.textContent = "Sob orçamento";
+            } else {
+                estimativaEl.textContent = "Selecione um sabor";
+            }
+        }
+
+        function montarMensagem() {
+            const nome = document.getElementById("nome").value.trim() || "Cliente";
+            const sabor = document.getElementById("sabor").value || "A escolher";
+            const selectTamanho = document.getElementById("tamanho");
+            const tamanhoLabel = selectTamanho.options[selectTamanho.selectedIndex].dataset.label;
+            const cobertura = document.getElementById("cobertura").value;
+            const dataVal = document.getElementById("data").value;
+            const entrega = document.getElementById("entrega").value;
+            const obs = document.getElementById("observacoes").value.trim();
+
+            let msg = `Olá, *Doceria Bolo Damares*! Gostaria de fazer uma encomenda de bolo 🎂✨\n\n`;
+            msg += `*Nome:* ${nome}\n`;
+            msg += `*Sabor:* ${sabor}\n`;
+            msg += `*Tamanho:* ${tamanhoLabel}\n`;
+            msg += `*Cobertura:* ${cobertura}\n`;
+            msg += `*Data:* ${formatarDataBR(dataVal)}\n`;
+            msg += `*Recebimento:* ${entrega}\n`;
+
+            if (obs) {
+                msg += `*Detalhes/Decoração:* ${obs}\n`;
+            }
+
+            return msg;
+        }
+
+        function enviarWhatsApp(event) {
+            event.preventDefault();
+            const mensagem = montarMensagem();
+            const url = `https://wa.me/${SEU_NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        }
+
+        function copiarMensagem() {
+            const mensagem = montarMensagem();
+            const spanCopiar = document.getElementById("textoCopiar");
+
+            navigator.clipboard.writeText(mensagem).then(() => {
+                spanCopiar.textContent = "Mensagem copiada!";
+                setTimeout(() => {
+                    spanCopiar.textContent = "Copiar mensagem do pedido";
+                }, 2000);
+            }).catch(() => {
+                spanCopiar.textContent = "Não foi possível copiar";
+                setTimeout(() => {
+                    spanCopiar.textContent = "Copiar mensagem do pedido";
+                }, 2000);
+            });
+        }
+
+        campos.forEach((id) => {
+            document.getElementById(id).addEventListener("input", atualizarResumo);
+            document.getElementById(id).addEventListener("change", atualizarResumo);
+        });
+
+        animarTituloPorLetra();
+        atualizarResumo();
+    </script>
+</body>
+</html>
